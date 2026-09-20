@@ -128,19 +128,16 @@ r_lgl lte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
 template <auto FN>
 auto do_vectorised(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y, const r_vec<r_dbl>& z) {
   if (x.length() == 1){
-    r_dbl x_ = x.get(0);
-    return pmap_parallel_simd([x_](auto b, auto c) noexcept {
-      return FN(x_, b, c);
+    return pmap_parallel_simd([v = x.get(0)](auto b, auto c) noexcept {
+      return FN(v, b, c);
     }, y, z);
   } else if (y.length() == 1){
-    r_dbl y_ = y.get(0);
-    return pmap_parallel_simd([y_](auto a, auto c) noexcept {
-      return FN(a, y_, c);
+    return pmap_parallel_simd([v = y.get(0)](auto a, auto c) noexcept {
+      return FN(a, v, c);
     }, x, z);
   } else if (z.length() == 1){
-    r_dbl z_ = z.get(0);
-    return pmap_parallel_simd([z_](auto a, auto b) noexcept {
-      return FN(a, b, z_);
+    return pmap_parallel_simd([v = z.get(0)](auto a, auto b) noexcept {
+      return FN(a, b, v);
     }, x, y);
   } else {
     return pmap_parallel_simd([](auto a, auto b, auto c) noexcept {
@@ -182,21 +179,9 @@ r_vec<r_dbl> cpp_double_rel_diff(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y, c
 
 [[cppally::register]]
 r_vec<r_dbl> cpp_double_abs_diff(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y) {
-  if (x.length() == 1){
-    r_dbl x_ = x.get(0);
-    return pmap_parallel_simd([x_](auto b) noexcept {
-      return abs(x_ - b);
-    }, y);
-  } else if (y.length() == 1){
-    r_dbl y_ = y.get(0);
-    return pmap_parallel_simd([y_](auto a) noexcept {
-      return abs(a - y_);
-    }, x);
-  } else {
-    return pmap_parallel_simd([](auto a, auto b) noexcept {
-      return abs(a - b);
-    }, x, y);
-  }
+  return pmap_parallel_simd([](r_dbl a, r_dbl b) noexcept {
+    return abs(a - b);
+  }, x, y);
 }
 
 [[cppally::register]]
