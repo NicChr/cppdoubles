@@ -11,24 +11,6 @@ using namespace cppally;
 // Relative differences are used except when either x or y is very close to zero
 // in which case absolute differences are used
 
-// Set threads for use via R - needed for unit testing as CRAN only allows a maximum of 2 threads
-[[cppally::register]]
-void set_cppdoubles_threads(int n){
-  int n_threads = std::max(1, std::min(cppally::max_threads(), n));
-  cppally::set_threads(n_threads);
-}
-[[cppally::register]]
-int get_cppdoubles_threads(){
-  return cppally::get_threads();
-}
-
-// Start off with a quarter of the available threads
-[[cppally::init]]
-void init_threads(DllInfo* dll){
-  int n_threads = std::max(1, static_cast<int>(cppally::max_threads() / 4));
-  set_cppdoubles_threads(n_threads);
-}
-
 constexpr r_dbl default_tol() noexcept {
   return r_limits<r_dbl>::tolerance();
 }
@@ -128,19 +110,19 @@ r_lgl lte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
 template <auto FN>
 auto do_vectorised(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y, const r_vec<r_dbl>& z) {
   if (x.length() == 1){
-    return pmap_parallel_simd([v = x.get(0)](auto b, auto c) noexcept {
+    return pmap([v = x.get(0)](auto b, auto c) noexcept {
       return FN(v, b, c);
     }, y, z);
   } else if (y.length() == 1){
-    return pmap_parallel_simd([v = y.get(0)](auto a, auto c) noexcept {
+    return pmap([v = y.get(0)](auto a, auto c) noexcept {
       return FN(a, v, c);
     }, x, z);
   } else if (z.length() == 1){
-    return pmap_parallel_simd([v = z.get(0)](auto a, auto b) noexcept {
+    return pmap([v = z.get(0)](auto a, auto b) noexcept {
       return FN(a, b, v);
     }, x, y);
   } else {
-    return pmap_parallel_simd([](auto a, auto b, auto c) noexcept {
+    return pmap([](auto a, auto b, auto c) noexcept {
       return FN(a, b, c);
     }, x, y, z);
   }
@@ -179,7 +161,7 @@ r_vec<r_dbl> cpp_double_rel_diff(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y, c
 
 [[cppally::register]]
 r_vec<r_dbl> cpp_double_abs_diff(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y) {
-  return pmap_parallel_simd([](r_dbl a, r_dbl b) noexcept {
+  return pmap([](r_dbl a, r_dbl b) noexcept {
     return abs(a - b);
   }, x, y);
 }

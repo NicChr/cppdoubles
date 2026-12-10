@@ -2,11 +2,8 @@
 
 - cppdoubles has migrated its C++ dependency from cpp11 to cppally.
 
-- Major speed improvements to most functions through the use of 
-parallelisation and compiler optimisations.
-
-- New functions `get_threads` and `set_threads` for getting and setting 
-threads for parallel computation.
+- Major speed improvements to most functions through the use of optimised 
+C++ scalar operations.
 
 - `double_equal` now always returns `TRUE` when equality is exact, 
 even when tolerance is negative.

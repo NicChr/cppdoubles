@@ -14,21 +14,6 @@ using internal::dispatch_template_impl;
 using internal::default_arg_copy_init;
 
 // doubles.cpp
-void set_cppdoubles_threads(int n);
-extern "C" attribute_visible SEXP _cppdoubles_set_cppdoubles_threads(SEXP n) {
-  BEGIN_CPPALLY
-  ::set_cppdoubles_threads(r_to_cpp<int>(n));
-  return R_NilValue;
-  END_CPPALLY
-}
-// doubles.cpp
-int get_cppdoubles_threads();
-extern "C" attribute_visible SEXP _cppdoubles_get_cppdoubles_threads() {
-  BEGIN_CPPALLY
-  return cpp_to_r(::get_cppdoubles_threads());
-  END_CPPALLY
-}
-// doubles.cpp
 r_vec<r_lgl> cpp_double_equal(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y, const r_vec<r_dbl>& tolerance);
 extern "C" attribute_visible SEXP _cppdoubles_cpp_double_equal(SEXP x, SEXP y, SEXP tolerance) {
   BEGIN_CPPALLY
@@ -87,27 +72,22 @@ extern "C" attribute_visible SEXP _cppdoubles_cpp_double_all_equal(SEXP x, SEXP 
 
 extern "C" {
 static const R_CallMethodDef CallEntries[] = {
-    {"_cppdoubles_cpp_double_abs_diff",    (DL_FUNC) &_cppdoubles_cpp_double_abs_diff,    2},
-    {"_cppdoubles_cpp_double_all_equal",   (DL_FUNC) &_cppdoubles_cpp_double_all_equal,   4},
-    {"_cppdoubles_cpp_double_equal",       (DL_FUNC) &_cppdoubles_cpp_double_equal,       3},
-    {"_cppdoubles_cpp_double_gt",          (DL_FUNC) &_cppdoubles_cpp_double_gt,          3},
-    {"_cppdoubles_cpp_double_gte",         (DL_FUNC) &_cppdoubles_cpp_double_gte,         3},
-    {"_cppdoubles_cpp_double_lt",          (DL_FUNC) &_cppdoubles_cpp_double_lt,          3},
-    {"_cppdoubles_cpp_double_lte",         (DL_FUNC) &_cppdoubles_cpp_double_lte,         3},
-    {"_cppdoubles_cpp_double_rel_diff",    (DL_FUNC) &_cppdoubles_cpp_double_rel_diff,    3},
-    {"_cppdoubles_get_cppdoubles_threads", (DL_FUNC) &_cppdoubles_get_cppdoubles_threads, 0},
-    {"_cppdoubles_set_cppdoubles_threads", (DL_FUNC) &_cppdoubles_set_cppdoubles_threads, 1},
+    {"_cppdoubles_cpp_double_abs_diff",  (DL_FUNC) &_cppdoubles_cpp_double_abs_diff,  2},
+    {"_cppdoubles_cpp_double_all_equal", (DL_FUNC) &_cppdoubles_cpp_double_all_equal, 4},
+    {"_cppdoubles_cpp_double_equal",     (DL_FUNC) &_cppdoubles_cpp_double_equal,     3},
+    {"_cppdoubles_cpp_double_gt",        (DL_FUNC) &_cppdoubles_cpp_double_gt,        3},
+    {"_cppdoubles_cpp_double_gte",       (DL_FUNC) &_cppdoubles_cpp_double_gte,       3},
+    {"_cppdoubles_cpp_double_lt",        (DL_FUNC) &_cppdoubles_cpp_double_lt,        3},
+    {"_cppdoubles_cpp_double_lte",       (DL_FUNC) &_cppdoubles_cpp_double_lte,       3},
+    {"_cppdoubles_cpp_double_rel_diff",  (DL_FUNC) &_cppdoubles_cpp_double_rel_diff,  3},
     {NULL, NULL, 0}
 };
 }
 
 
-void init_threads(DllInfo* dll);
-
 static SEXP cppally_init([[maybe_unused]] DllInfo* dll){
   BEGIN_CPPALLY
   cppally::internal::zone_registry::get().cache_session_zone();
-  init_threads(dll);
   END_CPPALLY
 }
 
