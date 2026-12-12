@@ -11,26 +11,26 @@ using namespace cppally;
 // Relative differences are used except when either x or y is very close to zero
 // in which case absolute differences are used
 
-constexpr r_dbl default_tol() noexcept {
+inline constexpr r_dbl default_tol() noexcept {
   return r_limits<r_dbl>::tolerance();
 }
 
-r_lgl is_inf(r_dbl x) noexcept {
+inline r_lgl is_inf(r_dbl x) noexcept {
   return abs(x) == pos_inf;
 }
 
-r_lgl both_same_inf(r_dbl x, r_dbl y) noexcept {
+inline r_lgl both_same_inf(r_dbl x, r_dbl y) noexcept {
   return (x == y) && is_inf(x);
 }
-r_lgl any_inf(r_dbl x, r_dbl y) noexcept {
+inline r_lgl any_inf(r_dbl x, r_dbl y) noexcept {
   return is_inf(x) || is_inf(y);
 }
 
-r_lgl close_to_zero(r_dbl x, r_dbl tol) noexcept {
+inline r_lgl close_to_zero(r_dbl x, r_dbl tol) noexcept {
   return abs(x) <= tol;
 }
 
-r_dbl rel_diff(r_dbl x, r_dbl y, r_dbl scale) noexcept {
+inline r_dbl rel_diff(r_dbl x, r_dbl y, r_dbl scale) noexcept {
 
   r_dbl ax = abs(x);
   r_dbl ay = abs(y);
@@ -58,7 +58,7 @@ r_dbl rel_diff(r_dbl x, r_dbl y, r_dbl scale) noexcept {
 
 // Testing equality
 
-r_lgl equal(r_dbl x, r_dbl y, r_dbl tol) noexcept {
+inline r_lgl equal(r_dbl x, r_dbl y, r_dbl tol) noexcept {
 
   r_lgl eq = x == y;
   r_dbl ax = abs(x);
@@ -75,7 +75,7 @@ r_lgl equal(r_dbl x, r_dbl y, r_dbl tol) noexcept {
 }
 
 // Testing >, >=, < and <=
-r_lgl gt(r_dbl x, r_dbl y, r_dbl tol) noexcept {
+inline r_lgl gt(r_dbl x, r_dbl y, r_dbl tol) noexcept {
   r_dbl diff = x - y;
   r_lgl any_zeros = close_to_zero(x, tol) || close_to_zero(y, tol);
   if ( (any_zeros || any_inf(x, y)).is_true() ){
@@ -88,7 +88,7 @@ r_lgl gt(r_dbl x, r_dbl y, r_dbl tol) noexcept {
     return (diff / max(abs(x), abs(y))) > tol;
   }
 }
-r_lgl lt(r_dbl x, r_dbl y, r_dbl tol) noexcept {
+inline r_lgl lt(r_dbl x, r_dbl y, r_dbl tol) noexcept {
   r_dbl diff = x - y;
   r_lgl any_zeros = close_to_zero(x, tol) || close_to_zero(y, tol);
   if ( (any_zeros || any_inf(x, y)).is_true() ){
@@ -101,11 +101,11 @@ r_lgl lt(r_dbl x, r_dbl y, r_dbl tol) noexcept {
     return (diff / max(abs(x), abs(y))) < -tol;
   }
 }
-r_lgl gte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
+inline r_lgl gte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
   r_lgl eq = equal(x, y, tol);
   return eq.is_true() ? eq : gt(x, y, tol);
 }
-r_lgl lte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
+inline r_lgl lte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
   r_lgl eq = equal(x, y, tol);
   return eq.is_true() ? eq : lt(x, y, tol);
 }
