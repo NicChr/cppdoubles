@@ -60,12 +60,7 @@ r_dbl rel_diff(r_dbl x, r_dbl y, r_dbl scale) noexcept {
 
 r_lgl equal(r_dbl x, r_dbl y, r_dbl tol) noexcept {
 
-  // Check exact equality first
   r_lgl eq = x == y;
-  if (eq.is_true()){
-    return eq;
-  }
-
   r_dbl ax = abs(x);
   r_dbl ay = abs(y);
   r_dbl adiff = abs(x - y);
@@ -73,9 +68,9 @@ r_lgl equal(r_dbl x, r_dbl y, r_dbl tol) noexcept {
   // If any are close to zero use absolute diff, otherwise relative diff
   r_lgl use_abs_diff = ax <= tol || ay <= tol || ax == pos_inf || ay == pos_inf;
   if (use_abs_diff.is_true()){
-      return adiff <= tol;
+      return eq || adiff <= tol;
     } else {
-      return (adiff / max(ax, ay)) <= tol;
+      return eq || (adiff / max(ax, ay)) <= tol;
     }
 }
 
@@ -107,10 +102,12 @@ r_lgl lt(r_dbl x, r_dbl y, r_dbl tol) noexcept {
   }
 }
 r_lgl gte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
-  return equal(x, y, tol) || gt(x, y, tol);
+  r_lgl eq = equal(x, y, tol);
+  return eq.is_true() ? eq : gt(x, y, tol);
 }
 r_lgl lte(r_dbl x, r_dbl y, r_dbl tol) noexcept {
-  return equal(x, y, tol) || lt(x, y, tol);
+  r_lgl eq = equal(x, y, tol);
+  return eq.is_true() ? eq : lt(x, y, tol);
 }
 
 template <auto FN>
@@ -175,7 +172,6 @@ r_vec<r_dbl> cpp_double_abs_diff(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y) {
 [[cppally::register]]
 r_lgl cpp_double_all_equal(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y, const r_vec<r_dbl>& tolerance, r_lgl na_rm) {
   bool skip_na = na_rm.is_true();
-  bool has_na;
   r_size_t xn = x.length();
   r_size_t yn = y.length();
   r_size_t tn = tolerance.length();
@@ -193,21 +189,12 @@ r_lgl cpp_double_all_equal(const r_vec<r_dbl>& x, const r_vec<r_dbl>& y, const r
   recycle_index(yi, yn),
   recycle_index(ti, tn),
   ++i){
-    has_na = is_na(x.get(xi)) ||
-      is_na(y.get(yi)) ||
-      is_na(tolerance.get(ti));
-    if (has_na){
-      if (skip_na){
-        continue;
-      } else {
-        out = na<r_lgl>();
-        break;
-      }
+    r_lgl eq = equal(x.get(xi), y.get(yi), tolerance.get(ti));
+    if (eq.is_true() || (skip_na && is_na(eq))){
+      continue;
     }
-    if ( equal(x.get(xi), y.get(yi), tolerance.get(ti)).is_false() ){
-      out = r_false;
-      break;
-    }
+    out = eq;
+    break;
   }
   return out;
 }
