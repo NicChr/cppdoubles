@@ -108,14 +108,14 @@ z <- x^2
 
 # 2 approximately equal vectors
 mean(rel_diff(x, y))
-#> [1] 7.532799e-17
+#> [1] 7.532802e-17
 mark(base = isTRUE(all.equal(x, y)),
      cppdoubles = all_equal(x, y))
 #> # A tibble: 2 × 6
 #>   expression      min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 base        334.9ms    342ms      2.92     437MB     10.2
-#> 2 cppdoubles   90.7ms     93ms     10.4         0B      0
+#> 1 base          273ms    282ms      3.54     437MB     12.4
+#> 2 cppdoubles    100ms    101ms      9.94        0B      0
 
 # 2 significantly different vectors
 mean(rel_diff(x, z))
@@ -125,8 +125,8 @@ mark(base = isTRUE(all.equal(x, z)),
 #> # A tibble: 2 × 6
 #>   expression      min   median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr> <bch:tm> <bch:tm>     <dbl> <bch:byt>    <dbl>
-#> 1 base        242.1ms  266.2ms      3.76     343MB     7.51
-#> 2 cppdoubles    1.6µs    2.6µs 342274.          0B     0
+#> 1 base          185ms  208.5ms      4.76     343MB     7.93
+#> 2 cppdoubles    2.1µs    2.7µs 340514.          0B     0
 ```
 
 Benchmark against using absolute differences
@@ -137,6 +137,6 @@ mark(double_equal(x, y),
 #> # A tibble: 2 × 6
 #>   expression                             min median `itr/sec` mem_alloc `gc/sec`
 #>   <bch:expr>                          <bch:> <bch:>     <dbl> <bch:byt>    <dbl>
-#> 1 double_equal(x, y)                  23.1ms   25ms      40.4    38.1MB     10.8
-#> 2 abs_diff(x, y) < sqrt(.Machine$dou… 34.5ms   45ms      23.1   114.4MB     34.7
+#> 1 double_equal(x, y)                  78.7ms   79ms      12.6    38.1MB     2.52
+#> 2 abs_diff(x, y) < sqrt(.Machine$dou… 40.8ms 50.8ms      20.8   114.4MB    20.8
 ```
