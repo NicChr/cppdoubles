@@ -64,6 +64,51 @@ test_that("Different signs", {
   expect_equal(rel_diff(2.25, -3.25), rel_diff(-3.25, 2.25))
 })
 
+test_that("Relative differences for close values", {
+  eps <- .Machine$double.eps
+
+  expect_identical(rel_diff(1.5, 1.5 + eps), eps / (1.5 + eps))
+  expect_identical(rel_diff(1.5 + eps, 1.5), eps / (1.5 + eps))
+
+  set.seed(42)
+  x <- runif(10^4, 1, 100)
+  y <- x * (1 + 1e-15 * runif(10^4))
+  expect_identical(rel_diff(x, y), abs(x - y) / pmax(x, y))
+  expect_identical(rel_diff(x, y), rel_diff(y, x))
+  expect_identical(rel_diff(x, y), rel_diff(-x, -y))
+})
+
+test_that("Relative differences with custom scale", {
+  expect_equal(rel_diff(4, 5, scale = 4), 0.25)
+
+  # Result is always positive
+  expect_equal(rel_diff(-4, -5, scale = -4), 0.25)
+  expect_equal(rel_diff(-5, -4, scale = -5), 0.2)
+
+  expect_identical(rel_diff(1, 2, scale = 0), 1)
+  expect_identical(rel_diff(1, 1, scale = 0), 1)
+})
+
+test_that("Relative differences with extreme values", {
+  expect_equal(rel_diff(1e308, -1e308), 2)
+  expect_equal(rel_diff(-1e308, 1e308), 2)
+  expect_identical(rel_diff(1e308, -1e308, scale = Inf), 0)
+
+  expect_identical(rel_diff(1, 2, scale = 1e-310), Inf)
+
+  expect_identical(rel_diff(Inf, Inf), NaN)
+  expect_identical(rel_diff(-Inf, -Inf), NaN)
+  expect_identical(rel_diff(Inf, -Inf), NaN)
+  expect_identical(rel_diff(Inf, 1), NaN)
+})
+
+test_that("Relative difference with NA", {
+  expect_true(is.na(rel_diff(NA_real_, 1)))
+  expect_true(is.na(rel_diff(1, NA_real_)))
+  expect_true(is.na(rel_diff(NA_real_, NA_real_)))
+  expect_true(is.na(rel_diff(NaN, NaN)))
+})
+
 test_that("Differences", {
 
   expect_equal(rel_diff(10^-8, 2 * 10^-8),
