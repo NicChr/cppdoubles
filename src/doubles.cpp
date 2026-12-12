@@ -2,7 +2,7 @@
 using namespace cppally;
 
 // Author: Nick Christofides
-// Date: 02-July-2026
+// Date: 12 December 2026
 // License: MIT License
 
 // Below are a complete set of C++ functions for comparing doubles
