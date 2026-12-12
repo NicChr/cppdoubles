@@ -47,7 +47,13 @@ r_dbl rel_diff(r_dbl x, r_dbl y, r_dbl scale) noexcept {
     return r_dbl(1.0);
   }
 
-  return abs((x / scale) - (y / scale));
+  r_dbl diff = x - y;
+
+  if (diff.is_infinite()){
+    return abs((x / scale) - (y / scale));
+  }
+
+  return abs(diff / scale);
 }
 
 // Testing equality

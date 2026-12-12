@@ -28,7 +28,7 @@ relative differences with \code{rel_diff()}
 \subsection{Relative difference}{
 
 The relative difference in this package is calculated as
-\code{abs_diff(x / scale, y / scale)} except in the case that both
+\code{abs((x - y) / scale)} except in the case that both
 \code{x} and \code{y} are approximately 0 which results in 0.
 
 The scale is calculated as \code{max(abs(x), abs(y))} by default when
@@ -46,7 +46,7 @@ For info, an R way to calculate the relative difference is as follows
     ifelse(
       ax < sqrt(.Machine$double.eps) & ay < sqrt(.Machine$double.eps),
       0,
-      abs_diff(x / scale, y / scale)
+      abs((x - y) / scale)
     )
   \}
 }\if{html}{\out{</div>}}

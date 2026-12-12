@@ -14,7 +14,7 @@
 #' ## Relative difference
 #'
 #' The relative difference in this package is calculated as
-#' `abs_diff(x / scale, y / scale)` except in the case that both
+#' `abs((x - y) / scale)` except in the case that both
 #' `x` and `y` are approximately 0 which results in 0.
 #'
 #' The scale is calculated as `max(abs(x), abs(y))` by default when
@@ -33,7 +33,7 @@
 #'     ifelse(
 #'       ax < sqrt(.Machine$double.eps) & ay < sqrt(.Machine$double.eps),
 #'       0,
-#'       abs_diff(x / scale, y / scale)
+#'       abs((x - y) / scale)
 #'     )
 #'   }
 #'   ```
