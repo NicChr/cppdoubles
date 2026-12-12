@@ -8,6 +8,8 @@ C++ scalar operations.
 - `double_equal` now always returns `TRUE` when equality is exact, 
 even when tolerance is negative.
 
+- R dependency has increased to 4.3.0
+
 # cppdoubles 0.4.0
 
 ### New features
