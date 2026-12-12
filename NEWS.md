@@ -2,8 +2,7 @@
 
 - cppdoubles has migrated its C++ dependency from cpp11 to cppally.
 
-- Major speed improvements to most functions through the use of optimised 
-C++ scalar operations.
+- Modest speed improvements to `double_equal()` and `all_equal()`.
 
 - `double_equal` now always returns `TRUE` when equality is exact, 
 even when tolerance is negative.
