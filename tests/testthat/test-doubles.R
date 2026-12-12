@@ -309,3 +309,12 @@ test_that("vectorisation", {
   expect_equal(df$lte, df$res_lte)
   expect_equal(df$lt, df$res_lt)
 })
+
+test_that("NA tolerance", {
+  # Exact equality is true even if tolerance is NA
+  expect_true(double_equal(1, 1, tol = NA_real_))
+  expect_true(all_equal(1, 1, tol = NA_real_))
+
+  expect_identical(double_equal(1, 2, tol = NA_real_), NA)
+  expect_identical(all_equal(1, 2, tol = NA_real_), NA)
+})
